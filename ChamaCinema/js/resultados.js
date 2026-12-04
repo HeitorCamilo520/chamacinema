@@ -143,10 +143,10 @@ async function carregarResultados(pagina = 1) {
       ${resultados.length ? `
         <nav class="paginacao-resultados" aria-label="Paginação dos resultados">
           <button type="button" data-pagina="${paginaAtual - 1}" ${botaoAnteriorDesabilitado}>Anterior</button>
-          <span>Página ${paginaAtual} de ${totalPaginas}</span>
           <form class="form-ir-pagina" aria-label="Ir para uma página dos resultados">
+            <span>Página</span>
             <input id="numero-pagina-resultados" name="pagina" type="number" min="1" max="${totalPaginas}" value="${paginaAtual}" aria-label="Número da página" required>
-            <button type="submit">Ir</button>
+            <span>de ${totalPaginas}</span>
           </form>
           <button type="button" data-pagina="${paginaAtual + 1}" ${botaoProximoDesabilitado}>Próxima</button>
         </nav>
@@ -191,6 +191,14 @@ conteudoResultados.addEventListener('submit', evento => {
 
   const entrada = formulario.elements.pagina;
   const destino = Math.max(1, Math.min(totalPaginas, Number(entrada.value)));
+  if (Number.isInteger(destino)) void carregarResultados(destino);
+});
+
+conteudoResultados.addEventListener('keydown', evento => {
+  if (evento.key !== 'Enter' || !evento.target.matches('.form-ir-pagina input')) return;
+  evento.preventDefault();
+  if (!evento.target.reportValidity()) return;
+  const destino = Math.max(1, Math.min(totalPaginas, Number(evento.target.value)));
   if (Number.isInteger(destino)) void carregarResultados(destino);
 });
 

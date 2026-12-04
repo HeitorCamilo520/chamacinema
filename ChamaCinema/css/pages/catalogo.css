@@ -232,7 +232,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     gap: 1rem;
     margin-top: 2rem;
     color: #c8c8c8;
@@ -260,6 +260,7 @@ main {
     display: flex;
     align-items: center;
     gap: .35rem;
+    white-space: nowrap;
   }
 
   .form-ir-pagina input {
@@ -272,16 +273,13 @@ main {
     background: var(--color-black-panel-strong);
     text-align: center;
     color-scheme: dark;
+    appearance: textfield;
   }
 
-  .form-ir-pagina button {
-    min-height: 38px;
-    padding: .4rem .65rem;
-    border: 1px solid var(--color-gray-deep);
-    border-radius: 6px;
-    color: var(--color-white);
-    background: #242424;
-    cursor: pointer;
+  .form-ir-pagina input::-webkit-inner-spin-button,
+  .form-ir-pagina input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
   }
 
     /* =========================
@@ -306,6 +304,27 @@ main {
 
     .grade-catalogo {
       grid-template-columns: repeat(auto-fill, 180px);
+    }
+
+    .paginacao-catalogo {
+      gap: .35rem;
+      white-space: nowrap;
+    }
+
+    .paginacao-catalogo > button {
+      padding: .4rem .45rem;
+      font-size: .72rem;
+    }
+
+    .form-ir-pagina {
+      gap: .2rem;
+      font-size: .72rem;
+    }
+
+    .form-ir-pagina input {
+      width: 2.6rem;
+      min-height: 34px;
+      padding: .25rem;
     }
   }
 

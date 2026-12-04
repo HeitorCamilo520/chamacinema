@@ -55,10 +55,10 @@ async function imagemFilme(pagina = 1) {
             ${filmes.length ? `
                 <nav class="paginacao-catalogo" aria-label="Paginação do catálogo">
                     <button type="button" data-pagina="${paginaAtual - 1}" ${anteriorDesabilitado}>Anterior</button>
-                    <span>Página ${paginaAtual} de ${totalPaginas}</span>
                     <form class="form-ir-pagina" aria-label="Ir para uma página do catálogo">
+                        <span>Página</span>
                         <input id="pagina-catalogo" name="pagina" type="number" min="1" max="${totalPaginas}" value="${paginaAtual}" aria-label="Número da página" required>
-                        <button type="submit">Ir</button>
+                        <span>de ${totalPaginas}</span>
                     </form>
                     <button type="button" data-pagina="${paginaAtual + 1}" ${proximaDesabilitada}>Próxima</button>
                 </nav>
@@ -92,6 +92,14 @@ containerfilmes.addEventListener('submit', evento => {
 
     const entrada = formulario.elements.pagina;
     const destino = Math.max(1, Math.min(totalPaginas, Number(entrada.value)));
+    if (Number.isInteger(destino)) void imagemFilme(destino);
+});
+
+containerfilmes.addEventListener('keydown', evento => {
+    if (evento.key !== 'Enter' || !evento.target.matches('.form-ir-pagina input')) return;
+    evento.preventDefault();
+    if (!evento.target.reportValidity()) return;
+    const destino = Math.max(1, Math.min(totalPaginas, Number(evento.target.value)));
     if (Number.isInteger(destino)) void imagemFilme(destino);
 });
 

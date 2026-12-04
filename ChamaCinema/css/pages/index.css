@@ -465,7 +465,7 @@ main > * {
 
     #container-principal {
       gap: 1.5rem;
-      padding: 0 0 .5rem;
+      padding: 0;
     }
 
     .carousel-container {

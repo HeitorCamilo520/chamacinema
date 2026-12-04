@@ -278,7 +278,7 @@ main#pagina-resultados {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 1rem;
     margin-top: 2rem;
     color: #c8c8c8;
@@ -306,6 +306,7 @@ main#pagina-resultados {
     display: flex;
     align-items: center;
     gap: .35rem;
+    white-space: nowrap;
 }
 
 .paginacao-resultados .form-ir-pagina input {
@@ -318,11 +319,13 @@ main#pagina-resultados {
     background: var(--color-black-panel-strong);
     text-align: center;
     color-scheme: dark;
+    appearance: textfield;
 }
 
-.paginacao-resultados .form-ir-pagina button {
-    min-height: 36px;
-    padding: .4rem .65rem;
+.paginacao-resultados .form-ir-pagina input::-webkit-inner-spin-button,
+.paginacao-resultados .form-ir-pagina input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
 }
 
 /* =========================
@@ -358,7 +361,9 @@ main#pagina-resultados {
 
     .controle-ordenacao-resultados select {
         flex: 1;
-        width: auto;
+        width: 0;
+        min-width: 0;
+        max-width: 100%;
     }
 }
 
@@ -370,5 +375,26 @@ main#pagina-resultados {
 
     .tipo-resultados {
         min-width: 104px;
+    }
+
+    .paginacao-resultados {
+        gap: .35rem;
+        white-space: nowrap;
+    }
+
+    .paginacao-resultados > button {
+        padding: .4rem .45rem;
+        font-size: .72rem;
+    }
+
+    .paginacao-resultados .form-ir-pagina {
+        gap: .2rem;
+        font-size: .72rem;
+    }
+
+    .paginacao-resultados .form-ir-pagina input {
+        width: 2.6rem;
+        min-height: 34px;
+        padding: .25rem;
     }
 }

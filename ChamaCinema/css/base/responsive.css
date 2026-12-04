@@ -75,8 +75,20 @@ textarea {
     }
 
     #container-logo {
+        width: 38px !important;
+        min-width: 38px !important;
         max-width: 44px;
+        height: 38px;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
         font-size: 0 !important;
+    }
+
+    #container-logo:focus-visible {
+        outline: 2px solid var(--color-orange);
+        outline-offset: 2px;
+        border-radius: 6px;
     }
 
     #logo {
@@ -87,6 +99,7 @@ textarea {
     #header form {
         grid-column: 2;
         min-width: 0;
+        position: static;
     }
 
     .opcoes_header {
@@ -110,7 +123,8 @@ textarea {
     }
 
     .resultados-pesquisa {
-        width: min(360px, calc(100vw - 1rem));
+        left: 50%;
+        width: min(360px, calc(100vw - 2rem));
     }
 
     #dropdown_menu {
@@ -602,6 +616,21 @@ textarea {
     .campos-login,
     .campos-registro {
         grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+/* =========================
+   FUNDOS ESTÁTICOS NO MOBILE
+   ========================= */
+@media (max-width: 700px) {
+    main::before,
+    .principal-planos::before,
+    .cartao-plano::before,
+    #login::before,
+    #registro::before,
+    #esqueci_senha::before,
+    body.fundo-autenticacao::before {
+        animation: none !important;
     }
 }
 

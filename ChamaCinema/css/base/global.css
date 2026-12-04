@@ -70,6 +70,40 @@
     padding: 0;
     box-sizing: border-box;
     font-family: var(--font-primary);
+    scrollbar-color: var(--color-gray) var(--color-black-panel);
+    scrollbar-width: thin;
+}
+
+/* =========================
+   BARRAS DE ROLAGEM
+   ========================= */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: var(--radius-full);
+    background: var(--color-black-panel);
+}
+
+::-webkit-scrollbar-thumb {
+    border: 2px solid var(--color-black-panel);
+    border-radius: var(--radius-full);
+    background: var(--color-gray);
+    transition: background-color 160ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-orange);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background: var(--color-red);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
 }
 
 /* =========================

@@ -3,7 +3,7 @@
 	========================= */
 @import "base/global.css";
 @import "base/typography.css";
-@import "base/header.css?v=20261203-1";
+@import "base/header.css?v=20261203-2";
 @import "base/footer.css";
 /* =========================
 	COMPONENTES COMPARTILHADOS
@@ -12,4 +12,4 @@
 /* =========================
 	RESPONSIVIDADE GLOBAL
 	========================= */
-@import "base/responsive.css?v=20261203-8";
+@import "base/responsive.css?v=20261203-9";
