@@ -187,7 +187,7 @@ function criarCartaoFilme(filme, { permitirFavoritar = false, favorito = false }
     const classe = permitirFavoritar ? 'card-obra media-card' : 'filme-card media-card';
     const estadoFavorito = favorito || filmeEstaFavorito(filme.id);
     const atributos = permitirFavoritar
-        ? `data-id="${Number(filme.id)}"`
+        ? `data-id="${Number(filme.id)}" role="link" tabindex="0" aria-label="Ver detalhes de ${titulo}"`
         : `href="filme.html?id=${encodeURIComponent(filme.id)}" data-id="${Number(filme.id)}"`;
     const classeFavorito = estadoFavorito ? 'ativo' : '';
     const rotuloFavorito = estadoFavorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos';
@@ -235,6 +235,8 @@ document.addEventListener('click', (evento) => {
         botaoFilme.classList.toggle('ativo', resultado.favorito);
         botaoFilme.setAttribute('aria-pressed', String(resultado.favorito));
         botaoFilme.setAttribute('aria-label', resultado.favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos');
+        const rotulo = botaoFilme.querySelector('[data-rotulo-favorito]');
+        if (rotulo) rotulo.textContent = resultado.favorito ? 'Favoritado' : 'Favoritar';
     });
 
     const cartao = botao.closest('.media-card');

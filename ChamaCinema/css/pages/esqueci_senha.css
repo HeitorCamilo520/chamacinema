@@ -631,3 +631,52 @@ html.transicao-ativa[data-origem="login"] #login-main {
     transition: var(--transition-default);
     user-select: none;
 }
+
+@media (max-width: 700px) {
+    main {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px 12px !important;
+        border-radius: 0 !important;
+        display: grid !important;
+        place-items: center !important;
+    }
+
+    main > div {
+        grid-area: 1 / 1;
+        width: min(500px, 100%);
+        max-width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+
+    #login-main,
+    #registro-main {
+        display: none !important;
+    }
+
+    #esqueci_senha-main,
+    #esqueci_senha {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    #esqueci_senha {
+        max-width: 500px;
+        padding: 24px 20px;
+    }
+
+    #texto-cadastro {
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 380px) {
+    main {
+        padding: 16px 10px !important;
+    }
+
+    #esqueci_senha {
+        padding: 20px 16px;
+    }
+}

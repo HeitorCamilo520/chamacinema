@@ -100,10 +100,10 @@ function renderizarFilme(filme) {
     : 'Não informado';
   const trailer = filme.videos.results.find(video => video.site === 'YouTube' && video.type === 'Trailer')
     || filme.videos.results.find(video => video.site === 'YouTube');
-  const favorito = filmeEstaFavorito(filme.id);
   const backdrop = filme.backdrop_path ? `https://image.tmdb.org/t/p/w1280${filme.backdrop_path}` : '';
   const sinopse = filme.overview || 'A sinopse deste filme ainda não está disponível.';
   const nota = obterNotaCartao(filme);
+  const favorito = filmeEstaFavorito(filme.id);
   detalhesFilme.style.setProperty('--cor-nota-filme', obterCorNotaFilme(nota));
 
   document.title = `${filme.title} | ChamaCinema`;
@@ -130,7 +130,10 @@ function renderizarFilme(filme) {
         <p class="sinopse-filme">${escaparHtml(sinopse)}</p>
         ${filme.overview ? '<button type="button" class="botao-sinopse" data-acao="sinopse">Ler sinopse completa <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></button>' : ''}
         <div class="acoes-filme">
-          <button type="button" class="botao-acao ${favorito ? 'favorito-ativo' : ''}" data-acao="favorito" aria-label="${favorito ? 'Abrir perfil com filme favoritado' : 'Favoritar filme e abrir perfil'}" aria-pressed="${favorito}"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>${favorito ? 'Favorito' : 'Favoritar'}</span></button>
+          <button type="button" class="botao-acao botao-favorito-filme${favorito ? ' ativo' : ''}" data-acao-favorito data-filme-id="${Number(filme.id)}" aria-label="${favorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}" aria-pressed="${favorito}">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <span data-rotulo-favorito>${favorito ? 'Favoritado' : 'Favoritar'}</span>
+          </button>
           <a class="botao-acao" href="#avaliacoes"><i class="fa-regular fa-star" aria-hidden="true"></i><span>Avaliações</span></a>
           <button type="button" class="botao-acao" data-acao="abrir-avaliacao" aria-haspopup="dialog" aria-controls="dialog-avaliacao"><i class="fa-solid fa-fire" aria-hidden="true"></i><span>Avaliar filme</span></button>
         </div>
@@ -233,20 +236,6 @@ function carregarFilme() {
     });
 }
 
-function alternarFavorito(botao) {
-  const usuario = adicionarFavoritoUsuario(idFilme);
-  if (!usuario) {
-    window.location.href = 'login.html';
-    return;
-  }
-
-  botao.classList.add('favorito-ativo');
-  botao.setAttribute('aria-pressed', 'true');
-  botao.setAttribute('aria-label', 'Abrir perfil com filme favoritado');
-  botao.querySelector('span').textContent = 'Favorito';
-  window.location.href = 'usuario.html';
-}
-
 detalhesFilme.addEventListener('click', evento => {
   const botao = evento.target.closest('[data-elenco], [data-acao], [data-nota-avaliacao]');
   if (!botao) return;
@@ -263,7 +252,6 @@ detalhesFilme.addEventListener('click', evento => {
     return;
   }
 
-  if (botao.dataset.acao === 'favorito') return alternarFavorito(botao);
   if (botao.dataset.acao === 'sinopse') return detalhesFilme.querySelector('#dialog-sinopse').showModal();
   if (botao.dataset.acao === 'fechar-sinopse') return detalhesFilme.querySelector('#dialog-sinopse').close();
   if (botao.dataset.acao === 'abrir-avaliacao') {

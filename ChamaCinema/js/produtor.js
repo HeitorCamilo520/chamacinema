@@ -38,19 +38,15 @@ function renderizarProducoes() {
     const producoes = Array.isArray(usuario?.producoes) ? usuario.producoes : [];
     lista.innerHTML = producoes.map(producao => {
         const poster = typeof producao.poster === 'string' && /^https?:\/\//i.test(producao.poster)
-            ? `<img src="${escaparTextoCartao(producao.poster)}" alt="Pôster de ${escaparTextoCartao(producao.titulo)}" loading="lazy">`
-            : '<div class="poster-vazio" aria-hidden="true"><i class="fa-solid fa-film"></i></div>';
-        const sinopse = producao.sinopse
-            ? `<p>${escaparTextoCartao(producao.sinopse)}</p>`
-            : '';
+            ? `<div class="poster-container"><img class="poster-midia" src="${escaparTextoCartao(producao.poster)}" alt="Pôster de ${escaparTextoCartao(producao.titulo)}" loading="lazy"></div>`
+            : '<div class="poster-container poster-vazio" aria-hidden="true"><i class="fa-solid fa-film"></i></div>';
 
         return `
-            <article class="producao-criada">
+            <article class="producao-criada media-card">
                 ${poster}
-                <div class="producao-criada-info">
-                    <h3>${escaparTextoCartao(producao.titulo)}</h3>
-                    <p>${escaparTextoCartao(producao.genero)} · ${escaparTextoCartao(producao.ano)}</p>
-                    ${sinopse}
+                <div class="producao-criada-info info-obra">
+                    <h3 class="titulo-obra">${escaparTextoCartao(producao.titulo)}</h3>
+                    <p class="detalhe-obra"><span>${escaparTextoCartao(producao.genero)}</span><span aria-hidden="true">·</span><span>${escaparTextoCartao(producao.ano)}</span></p>
                 </div>
             </article>
         `;

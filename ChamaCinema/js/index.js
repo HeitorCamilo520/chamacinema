@@ -25,6 +25,8 @@ const prefs = document.querySelector("#prefs");
 const slidesContainer = document.querySelector('#carousel-slides');
 const usu = getmemoria("usuarioLogado");
 let currentIndex = 0;
+let inicioGestoSlide = null;
+let ignorarCliqueSlide = false;
 
 
 async function buscarComTimeout(url) {
@@ -54,8 +56,24 @@ async function buscarFilmes() {
     if (!resposta.ok) throw new Error('Não foi possível acessar a TMDB.');
     const { results } = await resposta.json();
     renderizarFilmes(results);
-  } catch (erro) {
-    catalogo.innerHTML = `<p class="mensagem-catalogo">${mensagemDeErro(erro)}</p>`;
+  } catch (error_) {
+    catalogo.innerHTML = `<p class="mensagem-catalogo">${mensagemDeErro(error_)}</p>`;
+  }
+}
+
+async function buscarColecaoPublica(idGenero, idContainer) {
+  const faixa = document.getElementById(idContainer);
+  if (!faixa) return;
+
+  try {
+    const resposta = await buscarComTimeout(`${TMDB_API_URL}/discover/movie?api_key=${TMDB_API_KEY}&with_genres=${idGenero}&sort_by=popularity.desc&language=pt-BR&page=1`);
+    if (!resposta.ok) throw new Error('Não foi possível carregar esta seleção.');
+    const { results } = await resposta.json();
+    faixa.innerHTML = results?.length
+      ? results.slice(0, 12).map(filme => criarCartaoFilme(filme)).join('')
+      : '<p class="mensagem-catalogo">Nenhum filme encontrado.</p>';
+  } catch (error_) {
+    faixa.innerHTML = `<p class="mensagem-catalogo">${mensagemDeErro(error_)}</p>`;
   }
 }
 
@@ -77,11 +95,11 @@ async function buscarPrefs(id = 16) {
     if (!resposta.ok) throw new Error('Não foi possível acessar a TMDB.');
     const { results } = await resposta.json();
     renderizarPrefs(results, id);
-  } catch (erro) {
+  } catch (error_) {
     prefs.innerHTML = `<div class="catalogo-faixa">
                         <button class="catalogo-prev" type="button" aria-label="Filmes anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
                           <div id="container-prefs">
-                            <p class="mensagem-catalogo">${mensagemDeErro(erro)}</p>
+                            <p class="mensagem-catalogo">${mensagemDeErro(error_)}</p>
                           </div>
                         <button class="catalogo-next" type="button" aria-label="Próximos filmes"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                        </div>`;
@@ -103,7 +121,10 @@ function renderizarPrefs(filmes, id = 16) {
   }
 
   if (usu) {
-    prefs.innerHTML += `<h2>${generos[id]}</h2>`;
+    prefs.innerHTML += `<div class="titulo-colecao">
+                          <h2>${generos[id] || 'Filmes recomendados'}</h2>
+                          <a href="catalogo.html?genero=${encodeURIComponent(id)}">Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>`;
     let texto = "";
     filmes.forEach(filme => {
         texto += criarCartaoFilme(filme);
@@ -116,9 +137,6 @@ function renderizarPrefs(filmes, id = 16) {
   }
 }
 
-function moverCatalogo(direcao) {
-  catalogo.scrollBy({ left: direcao * catalogo.clientWidth * 0.8, behavior: 'smooth' });
-}
 function moverPrefs(obj, direcao) {
   let faixa = obj.parentNode.children[1];
   faixa.scrollBy({ left: direcao * faixa.clientWidth * 0.8, behavior: 'smooth' });
@@ -134,8 +152,8 @@ async function buscarDestaques() {
     if (!resposta.ok) throw new Error('Não foi possível carregar os destaques.');
     const { results } = await resposta.json();
     renderizarDestaques(results.slice(0, 5));
-  } catch (erro) {
-    slidesContainer.innerHTML = `<p class="mensagem-carousel">${mensagemDeErro(erro)}</p>`;
+  } catch (error_) {
+    slidesContainer.innerHTML = `<p class="mensagem-carousel">${mensagemDeErro(error_)}</p>`;
   }
 }
 
@@ -452,7 +470,8 @@ let fundo =  document.getElementById('estampa');
   if (getmemoria("usuarioLogado")) {
     let infos = getmemoria("usuarioLogado");
     const plano = obterPlanoUsuario(infos);
-    prefs.children[0].textContent = "Recomendados para você";
+    const tituloPrefs = prefs.querySelector('.titulo-colecao h2');
+    if (tituloPrefs) tituloPrefs.textContent = "Recomendados para você";
 
 
     if (plano === "Faísca") {
@@ -463,7 +482,7 @@ let fundo =  document.getElementById('estampa');
 
     else if (plano === "Produtor") {
       fundo.href = "../css/components/produtor.css?v=20261114-3";
-      prefs.children[0].textContent = "Baseados em suas preferências";
+      if (tituloPrefs) tituloPrefs.textContent = "Baseados em suas preferências";
       document.getElementById("planos").innerHTML = `<div id="container-produtor">
                 <button id="botao-produtor" type="button" onclick="produzir()" aria-controls="form-producao" aria-expanded="false">
                     <i class="fa-solid fa-video icone-produtor"></i>
@@ -474,11 +493,13 @@ let fundo =  document.getElementById('estampa');
                 </button>
                 <section id="container-catalogo" class="area-producoes">
                   <h1>Minhas produções</h1>
-                  <button class="produtor-card" id="botao-produzir" type="button" onclick="produzir()" aria-haspopup="dialog" aria-controls="form-producao">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>Criar nova produção</span>
-                  </button>
-                  <div class="lista-producoes" id="lista-producoes"></div>
+                  <div class="grade-producoes">
+                    <button class="produtor-card" id="botao-produzir" type="button" onclick="produzir()" aria-haspopup="dialog" aria-controls="form-producao">
+                      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                      <span>Criar nova produção</span>
+                    </button>
+                    <div class="lista-producoes" id="lista-producoes"></div>
+                  </div>
 
                   <dialog class="modal-producao" id="form-producao" aria-labelledby="titulo-form-producao">
                     <div class="modal-producao-cabecalho">
@@ -534,7 +555,7 @@ let fundo =  document.getElementById('estampa');
 
     else if (plano === "Administrador") {
       fundo.href = "../css/components/administrador.css?v=20261116-4";
-      prefs.children[0].textContent = "Baseados em suas preferências";
+      if (tituloPrefs) tituloPrefs.textContent = "Baseados em suas preferências";
       document.getElementById("planos").innerHTML = `<div id="container-administrador">
                 <button id="botao-administrador" type="button" onclick="abrirGerenciamentoUsuarios()" aria-haspopup="dialog" aria-controls="modal-gerenciar-usuarios">
                     <i class="fa-solid fa-user-shield icone-administrador"></i>
@@ -573,46 +594,104 @@ let fundo =  document.getElementById('estampa');
 
 document.querySelector('.prev')?.addEventListener('click', () => moveSlide(-1));
 document.querySelector('.next')?.addEventListener('click', () => moveSlide(1));
-document.querySelector('.catalogo-prev')?.addEventListener('click', () => moverCatalogo(-1));
-document.querySelector('.catalogo-next')?.addEventListener('click', () => moverCatalogo(1));
+slidesContainer?.addEventListener('pointerdown', evento => {
+  if (evento.pointerType === 'mouse') return;
+  inicioGestoSlide = evento.clientX;
+});
+
+slidesContainer?.addEventListener('pointerup', evento => {
+  if (inicioGestoSlide === null) return;
+  const distancia = evento.clientX - inicioGestoSlide;
+  inicioGestoSlide = null;
+  if (Math.abs(distancia) < 44) return;
+
+  ignorarCliqueSlide = true;
+  moveSlide(distancia < 0 ? 1 : -1);
+});
+
+slidesContainer?.addEventListener('pointercancel', () => {
+  inicioGestoSlide = null;
+});
+
+slidesContainer?.addEventListener('click', evento => {
+  if (!ignorarCliqueSlide) return;
+  evento.preventDefault();
+  evento.stopPropagation();
+  ignorarCliqueSlide = false;
+}, true);
+
+document.addEventListener('click', evento => {
+  const botao = evento.target.closest('[data-scroll-target][data-scroll-direction]');
+  if (!botao) return;
+  const faixa = document.getElementById(botao.dataset.scrollTarget);
+  if (!faixa) return;
+  faixa.scrollBy({
+    left: Number(botao.dataset.scrollDirection) * faixa.clientWidth * 0.8,
+    behavior: 'smooth'
+  });
+});
+
+function atualizarSetasCatalogo(faixa = null) {
+  const faixas = faixa
+    ? [faixa]
+    : [...document.querySelectorAll('.catalogo-faixa')]
+        .map(container => container.querySelector('.faixa-filmes, #container-prefs'))
+        .filter(Boolean);
+
+  faixas.forEach(item => {
+    const container = item.closest('.catalogo-faixa');
+    if (!container) return;
+
+    const limite = Math.max(0, item.scrollWidth - item.clientWidth);
+    const noInicio = item.scrollLeft <= 1;
+    const noFim = limite <= 1 || item.scrollLeft >= limite - 1;
+    const anterior = container.querySelector('.catalogo-prev');
+    const proximo = container.querySelector('.catalogo-next');
+
+    if (anterior) anterior.hidden = noInicio;
+    if (proximo) proximo.hidden = noFim;
+  });
+}
+
+document.addEventListener('scroll', evento => {
+  if (evento.target.matches?.('.faixa-filmes, #container-em-alta, #container-prefs')) {
+    atualizarSetasCatalogo(evento.target);
+  }
+}, true);
+
+window.addEventListener('resize', () => atualizarSetasCatalogo());
 
 
 // ===== Início =====
 
+document.addEventListener('DOMContentLoaded', () => {
+  const principal = document.querySelector('#container-principal');
+  if (principal) {
+    new MutationObserver(() => atualizarSetasCatalogo()).observe(principal, {
+      childList: true,
+      subtree: true
+    });
+  }
+  atualizarSetasCatalogo();
 
-buscarFilmes();
-/* if (usu){
-  prefs.innerHTML = `<h1>Recomendados para você</h1>`;
-      buscarPrefs(2);
-      for (let i = 1; i < 3; i++) {
-        let pag = Math.floor(Math.random() * (30 - 3 + 1)) + 3;
-        buscarPrefs(pag, i);/* 
-        nums = 0; 
-      };
-
-}
-  prefs.innerHTML = `<h1>Recomendados para você</h1>`;
-  for (let i = 1; i < 3; i++) {
-    while(nums <= 20){
-      let pag = Math.floor(Math.random() * (30 - 3 + 1)) + 3;
-      buscarPrefs(pag);
-    }
-    nums = 0;
+  if (usu) {
+    prefs.innerHTML = `<div class="titulo-colecao">
+                        <h2>Recomendados para você</h2>
+                      </div>`;
+    (Array.isArray(usu.preferencias) ? usu.preferencias : []).forEach(idGenero => {
+      void buscarPrefs(idGenero);
+    });
   }
 
-} */
+  Planos();
 
-
-if (usu){
-  prefs.innerHTML = `<h1>Recomendados para você</h1>`;
-  usu.preferencias.forEach(i => {
-    buscarPrefs(i);
+  Promise.all([
+    buscarFilmes(),
+    buscarDestaques(),
+    buscarColecaoPublica(16, 'container-animacao'),
+    buscarColecaoPublica(28, 'container-acao'),
+    buscarColecaoPublica(35, 'container-comedia')
+  ]).catch(error_ => {
+    console.error('Erro ao carregar as coleções da página inicial:', error_);
   });
-}
-
-
-buscarDestaques();
-
-
-Planos();
-document.addEventListener('DOMContentLoaded', Planos);
+}, { once: true });

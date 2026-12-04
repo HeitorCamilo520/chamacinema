@@ -1,0 +1,617 @@
+/* =========================
+    RESPONSIVIDADE GLOBAL
+    ========================= */
+html,
+body {
+    max-width: 100%;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* =========================
+    CABEÇALHO E RODAPÉ
+    ========================= */
+@media (max-width: 1200px) {
+    #header {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+        gap: .45rem;
+        padding: .55rem .9rem;
+    }
+
+    #header form {
+        min-width: 180px;
+    }
+
+    .barra-pesquisa {
+        width: min(300px, 100%) !important;
+    }
+
+    #footer-container {
+        text-align: center;
+    }
+}
+
+@media (max-width: 900px) {
+    #header {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+    }
+
+    #header form {
+        grid-column: 2;
+        width: 100%;
+    }
+
+    .barra-pesquisa {
+        width: 100% !important;
+    }
+
+    #catalogo,
+    #dire_plano,
+    #dropdown_icon {
+        min-width: 44px;
+    }
+}
+
+@media (max-width: 680px) {
+    #header {
+        grid-template-columns: 38px minmax(0, 1fr) 44px 44px 44px !important;
+        gap: .25rem;
+        padding: .5rem;
+    }
+
+    #container-logo {
+        max-width: 44px;
+        font-size: 0 !important;
+    }
+
+    #logo {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    #header form {
+        grid-column: 2;
+        min-width: 0;
+    }
+
+    .opcoes_header {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        padding: 8px !important;
+    }
+
+    .opcoes_header p {
+        display: none;
+    }
+
+    #usuario-login {
+        gap: 0;
+    }
+
+    #foto {
+        width: 28px;
+        height: 28px;
+    }
+
+    .resultados-pesquisa {
+        width: min(360px, calc(100vw - 1rem));
+    }
+
+    #dropdown_menu {
+        right: .25rem;
+        width: min(200px, calc(100vw - 1rem));
+    }
+
+    #footer-container {
+        flex-direction: column;
+        padding: 12px 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #header {
+        grid-template-columns: 38px minmax(0, 1fr) 40px 40px 40px !important;
+    }
+
+    #catalogo,
+    #dire_plano,
+    #dropdown_icon,
+    #dropdown_icon #usuario-login {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+    }
+}
+
+/* =========================
+    ESTRUTURAS PRINCIPAIS
+    ========================= */
+@media (max-width: 1100px) {
+    main,
+    body main {
+        width: calc(100% - 1.25rem) !important;
+        margin: .75rem auto !important;
+    }
+
+    #container-principal {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 700px) {
+    main,
+    body main {
+        width: calc(100% - .75rem) !important;
+        margin: .4rem auto !important;
+        padding: .65rem !important;
+        border-radius: 18px !important;
+    }
+}
+
+/* =========================
+    CATÁLOGO, RESULTADOS E GRADES
+    ========================= */
+@media (max-width: 1000px) {
+    .catalogo-grid,
+    .grade-resultados {
+        grid-template-columns: repeat(auto-fill, 180px) !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .filtros-catalogo,
+    .barra-filtros {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .catalogo-grid,
+    .grade-resultados,
+    .grid-obras {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .grade-catalogo,
+    .grade-producoes {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .grade-producoes {
+        container-type: inline-size;
+    }
+
+    .grade-catalogo .media-card,
+    .grade-resultados .media-card,
+    .grid-obras .media-card {
+        width: 100% !important;
+        max-width: 180px;
+        height: auto !important;
+        flex: initial !important;
+    }
+
+    .grade-resultados .resultado-ator {
+        width: 100% !important;
+        max-width: 180px;
+        height: auto !important;
+    }
+
+    .grade-producoes #botao-produzir,
+    .grade-producoes .producao-criada {
+        width: 100% !important;
+        max-width: 180px;
+        height: auto !important;
+    }
+
+    .grade-producoes #botao-produzir {
+        height: min(380px, calc(50cqi + 91px)) !important;
+        aspect-ratio: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .filtros-catalogo,
+    .barra-filtros,
+    .catalogo-grid,
+    .grade-resultados {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .grade-catalogo,
+    .grade-resultados,
+    .grid-obras,
+    .grade-producoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .grid-obras .info-obra,
+    .grade-catalogo .info-obra,
+    .grade-resultados .info-obra,
+    .grade-producoes .info-obra {
+        height: 128px !important;
+        min-height: 128px !important;
+        flex-basis: 128px !important;
+        padding: .55rem !important;
+    }
+
+    .grade-producoes #botao-produzir {
+        height: min(380px, calc(75cqi + 115px)) !important;
+    }
+
+    .grade-resultados .resultado-ator-info {
+        height: 128px !important;
+        min-height: 128px !important;
+        flex-basis: 128px !important;
+        padding: .55rem !important;
+    }
+
+    .grade-resultados .resultado-ator-info h2 {
+        font-size: .78rem !important;
+        line-height: 1.25;
+    }
+
+    .grade-resultados .resultado-ator-info p,
+    .grade-resultados .resultado-ator-info small {
+        font-size: .58rem !important;
+    }
+
+    .grid-obras .titulo-obra,
+    .grade-catalogo .titulo-obra,
+    .grade-resultados .titulo-obra,
+    .grade-producoes .titulo-obra {
+        font-size: .82rem !important;
+        min-height: 3.6em !important;
+        -webkit-line-clamp: 3 !important;
+    }
+
+    .grid-obras .detalhe-obra,
+    .grade-catalogo .detalhe-obra,
+    .grade-resultados .detalhe-obra,
+    .grade-producoes .detalhe-obra {
+        font-size: .68rem !important;
+        flex-wrap: wrap;
+        overflow: visible;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    .grid-obras .detalhe-obra span:first-child,
+    .grade-catalogo .detalhe-obra span:first-child,
+    .grade-resultados .detalhe-obra span:first-child,
+    .grade-producoes .detalhe-obra span:first-child {
+        overflow: visible;
+        overflow-wrap: anywhere;
+        text-overflow: clip;
+        white-space: normal;
+    }
+
+    .grid-obras .chamas-nota img,
+    .grade-catalogo .chamas-nota img,
+    .grade-resultados .chamas-nota img {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+}
+
+@media (max-width: 360px) {
+    .grid-obras .linha-nota-card,
+    .grade-catalogo .linha-nota-card,
+    .grade-resultados .linha-nota-card,
+    #container-em-alta .linha-nota-card,
+    #container-prefs .linha-nota-card {
+        flex-wrap: nowrap;
+        gap: .2rem;
+        white-space: nowrap;
+    }
+
+    .grid-obras .linha-nota-card > *,
+    .grade-catalogo .linha-nota-card > *,
+    .grade-resultados .linha-nota-card > *,
+    #container-em-alta .linha-nota-card > *,
+    #container-prefs .linha-nota-card > * {
+        flex-shrink: 0;
+    }
+
+    .grid-obras .chamas-nota img,
+    .grade-catalogo .chamas-nota img,
+    .grade-resultados .chamas-nota img,
+    #container-em-alta .chamas-nota img,
+    #container-prefs .chamas-nota img {
+        width: 9px !important;
+        height: 9px !important;
+    }
+
+    .grid-obras .nota-card,
+    .grade-catalogo .nota-card,
+    .grade-resultados .nota-card,
+    #container-em-alta .nota-card,
+    #container-prefs .nota-card {
+        font-size: .68rem;
+    }
+
+    .grid-obras .nota-escala,
+    .grade-catalogo .nota-escala,
+    .grade-resultados .nota-escala,
+    #container-em-alta .nota-escala,
+    #container-prefs .nota-escala {
+        font-size: .58rem;
+    }
+}
+
+/* =========================
+    PÁGINA INICIAL
+    ========================= */
+@media (max-width: 900px) {
+    .carousel-container,
+    .slide {
+        height: 390px !important;
+        min-height: 390px !important;
+    }
+
+    .slide-conteudo {
+        width: 68% !important;
+        min-width: 0 !important;
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 680px) {
+    .carousel-container,
+    .slide {
+        height: 340px !important;
+        min-height: 340px !important;
+    }
+
+    .slide-imagem,
+    .slide::before {
+        width: 100% !important;
+        left: 0 !important;
+    }
+
+    .slide-conteudo {
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: flex-end;
+        padding: 0 12px 10px !important;
+        background: transparent !important;
+    }
+
+    .slide-conteudo h1 {
+        font-size: 20px !important;
+    }
+}
+
+/* =========================
+    ATOR, FILME E PERFIL
+    ========================= */
+@media (max-width: 900px) {
+    .perfil-container,
+    .ator-container,
+    .conteudo-filme {
+        width: 100% !important;
+    }
+
+    .info-perfil {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas:
+            "cabecalho"
+            "estatisticas"
+            "registro"
+            "preferencias"
+            "bio" !important;
+    }
+
+    .estatisticas-grid,
+    .secao-preferencias {
+        padding-left: 0 !important;
+        border-left: 0 !important;
+    }
+
+    .card-perfil {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .avatar-circulo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .painel-avaliacoes {
+        grid-template-columns: 150px minmax(0, 1fr);
+    }
+
+    .ator-hero,
+    .hero-filme {
+        grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) !important;
+    }
+
+    .trailer-filme {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 680px) {
+    .card-perfil,
+    .ator-hero,
+    .hero-filme,
+    .painel-avaliacoes {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .avatar-circulo,
+    .ator-foto {
+        width: min(180px, 70vw);
+        height: auto;
+        aspect-ratio: 1;
+        justify-self: center;
+    }
+
+    .painel-avaliacoes {
+        gap: 1.25rem;
+    }
+
+    .bloco-media-geral {
+        border-right: 0;
+        border-bottom: 1px solid var(--color-gray-deep);
+        padding: 0 0 1rem;
+    }
+
+    .filme-capa {
+        width: min(220px, 80%) !important;
+        justify-self: center;
+    }
+
+    .ficha-filme,
+    .ator-estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 460px) {
+    .ficha-filme,
+    .ator-estatisticas,
+    .estatisticas-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .chamas-grupo {
+        width: 80px;
+    }
+
+    .porcentagem-texto {
+        width: 30px;
+    }
+
+    dialog.modal-perfil {
+        width: calc(100% - 1rem) !important;
+        max-height: calc(100vh - 1rem);
+        padding: 1rem !important;
+    }
+}
+
+/* =========================
+    PLANOS E PAGAMENTO
+    ========================= */
+@media (max-width: 760px) {
+    .grade-planos,
+    .planos-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .conteudo-planos {
+        width: 100% !important;
+    }
+
+    .cabecalho-planos h1 {
+        font-size: clamp(2rem, 10vw, 3rem) !important;
+    }
+
+    #container-principal {
+        flex-direction: column !important;
+    }
+
+    #parte-1,
+    #parte-2 {
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    #parte-1 {
+        padding-right: 0 !important;
+        margin-bottom: 1.5rem;
+    }
+
+    #parte-2 {
+        padding-left: 0 !important;
+    }
+
+    #parte-2::before {
+        display: none;
+    }
+
+    #opcoes-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 520px) {
+    #opcoes-container,
+    .form-pagamento,
+    .genres-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .campo-completo,
+    .aceitar-termos,
+    .botao-pagamento,
+    .mensagem-pagamento {
+        grid-column: 1 !important;
+    }
+
+    .cartao-plano {
+        min-height: 0;
+        padding: 20px;
+    }
+
+    #pop {
+        width: calc(100% - 1rem) !important;
+        height: auto !important;
+        max-height: calc(100vh - 1rem);
+        overflow-y: auto;
+    }
+
+    .preferences-card {
+        padding: 22px 16px !important;
+    }
+}
+
+/* =========================
+    LOGIN, REGISTRO E RECUPERAÇÃO
+    ========================= */
+@media (max-width: 700px) {
+    main div,
+    .div-login,
+    .div-registro,
+    .div-esqueci {
+        min-width: 0;
+    }
+
+    .container-formulario,
+    .formulario-login,
+    .formulario-registro,
+    .formulario-esqueci {
+        width: min(500px, calc(100% - 1.5rem)) !important;
+    }
+
+    .linha-campos,
+    .campos-login,
+    .campos-registro {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

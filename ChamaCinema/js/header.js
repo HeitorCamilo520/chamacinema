@@ -102,73 +102,89 @@ document.addEventListener('click', (evento) => {
 });
 
 function dropdownMenu() {
-  
-  if(usuario.parentNode.classList.contains('drop')){
-    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+  if (!dropdown || !usuario?.parentNode?.classList.contains('drop')) return;
 
-    document.addEventListener('click', (evento) => {
-      const botaoDropdown = document.getElementById('dropdown_icon')?.closest('button');
-
-      if (dropdown && !dropdown.contains(evento.target) && !botaoDropdown?.contains(evento.target)) {
-        dropdown.style.display = 'none';
-      }
-    });
-
-  }
+  const aberto = dropdown.style.display === 'block';
+  dropdown.style.display = aberto ? 'none' : 'block';
+  document.getElementById('dropdown_icon')?.setAttribute('aria-expanded', String(!aberto));
 }
 
+document.addEventListener('click', (evento) => {
+  if (!dropdown) return;
+  const botaoDropdown = document.getElementById('dropdown_icon');
+  if (dropdown.style.display === 'block'
+      && !dropdown.contains(evento.target)
+      && !botaoDropdown?.contains(evento.target)) {
+    dropdown.style.display = 'none';
+    botaoDropdown?.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && dropdown?.style.display === 'block') {
+    dropdown.style.display = 'none';
+    document.getElementById('dropdown_icon')?.setAttribute('aria-expanded', 'false');
+  }
+});
+
+function adicionarAcaoPerfilDropdown(tabela, plano) {
+  if (!tabela || !['Produtor', 'Administrador'].includes(plano)) return;
+
+  const produtor = plano === 'Produtor';
+  const linhaAcao = document.createElement('tr');
+  linhaAcao.id = 'acao-perfil';
+  linhaAcao.innerHTML = `
+    <td>
+      <a class="dropdown-menu-link" href="index.html${produtor ? '#container-catalogo' : '#container-administrador'}">
+        <i class="fa-solid ${produtor ? 'fa-video' : 'fa-user-shield'}" aria-hidden="true"></i>
+        <span>${produtor ? 'Produções' : 'Administrar'}</span>
+      </a>
+    </td>`;
+  const linhaPerfil = tabela.querySelector('tr');
+  if (linhaPerfil) linhaPerfil.after(linhaAcao);
+  else tabela.appendChild(linhaAcao);
+}
+
+function adicionarSaidaDropdown(tabela) {
+  if (!tabela) return;
+
+  const linhaSair = document.createElement('tr');
+  linhaSair.id = 'sair-conta';
+  linhaSair.innerHTML = `
+    <td>
+      <button class="dropdown-menu-action" type="button" onclick="sairDaConta()">
+        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+        <span>Sair da conta</span>
+      </button>
+    </td>`;
+  tabela.appendChild(linhaSair);
+}
 
 function atualizarOpcaoSairConta() {
   const tabela = document.querySelector('#dropdown_menu table');
-  const sairConta = document.getElementById('sair-conta');
   const usuarioAtual = getmemoria('usuarioLogado');
   const plano = obterPlanoUsuario(usuarioAtual);
-  const linkPlano = document.getElementById('dire_plano');
-  const acaoPerfilExistente = document.getElementById('acao-perfil');
 
-  acaoPerfilExistente?.remove();
-  if (usuarioAtual && linkPlano && (plano === 'Produtor' || plano === 'Administrador')) {
-    const acaoPerfil = document.createElement('a');
-    acaoPerfil.id = 'acao-perfil';
-    acaoPerfil.className = 'opcoes_header';
-    acaoPerfil.href = 'index.html';
-    acaoPerfil.innerHTML = plano === 'Produtor'
-      ? '<i class="fa-solid fa-video icone-header" aria-hidden="true"></i><p>Produções</p>'
-      : '<i class="fa-solid fa-user-shield icone-header" aria-hidden="true"></i><p>Administrar</p>';
-    linkPlano.after(acaoPerfil);
-  }
+  document.getElementById('acao-perfil')?.remove();
+  document.getElementById('sair-conta')?.remove();
 
-  if (usuarioAtual) {
-    usuario.classList.add('opcoes_header');
-    usuario.parentNode.classList.add('drop');
-    usuario.innerHTML = `
-    <div id="foto">
-                <img src="${getmemoria("usuarioLogado").linkFoto}">
-            </div>
-            <p>${getmemoria("usuarioLogado").usuario}</p>`;
-
-    if (!sairConta) {
-      tabela.innerHTML += `
-        <tr id="sair-conta" onclick="sairDaConta()">
-          <td>
-            <p>
-              <i class="fa-solid fa-right-from-bracket"></i>
-              Sair da conta
-            </p>
-          </td>
-        </tr>`;
-    }
-  }
-  else if (sairConta) {
-    sairConta.remove();
-  }
-
+  if (!usuario) return;
   if (!usuarioAtual) {
     usuario.classList.remove('opcoes_header');
     usuario.parentNode.classList.remove('drop');
-    usuario.innerHTML = `<a href="login.html" class="opcoes_header"><i class="fa-solid fa-user icone-header" id="pessoa_login"></i><p>Login</p></a>`;
+    usuario.innerHTML = '<a href="login.html" class="opcoes_header"><i class="fa-solid fa-user icone-header" id="pessoa_login"></i><p>Login</p></a>';
+    return;
   }
 
+  usuario.classList.add('opcoes_header');
+  usuario.parentNode.classList.add('drop');
+  usuario.innerHTML = `
+    <div id="foto">
+      <img src="${usuarioAtual.linkFoto || '../Imagens/Geral_1.png'}" alt="">
+    </div>
+    <p>${usuarioAtual.usuario || 'Minha conta'}</p>`;
+  adicionarAcaoPerfilDropdown(tabela, plano);
+  adicionarSaidaDropdown(tabela);
 }
 
 function sairDaConta() {
@@ -205,5 +221,24 @@ function Redirecionador() {
   }
 }
 
+function padronizarOpcaoPerfilDropdown() {
+  const primeiraLinha = document.querySelector('#dropdown_menu table tr');
+  const botaoDropdown = document.getElementById('dropdown_icon');
+  botaoDropdown?.setAttribute('aria-haspopup', 'menu');
+  botaoDropdown?.setAttribute('aria-expanded', 'false');
+  if (!primeiraLinha) return;
+
+  primeiraLinha.innerHTML = `
+    <td>
+      <p>
+        <a class="dropdown-menu-link" href="usuario.html">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          <span>Perfil</span>
+        </a>
+      </p>
+    </td>`;
+}
+
 document.addEventListener('DOMContentLoaded', atualizarOpcaoSairConta);
 document.addEventListener('DOMContentLoaded', Redirecionador);
+document.addEventListener('DOMContentLoaded', padronizarOpcaoPerfilDropdown);

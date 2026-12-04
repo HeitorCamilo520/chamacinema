@@ -1,3 +1,6 @@
+/* =========================
+  ESTRUTURA DA PÁGINA
+  ========================= */
 #body{
     height: 100%;
 }
@@ -57,13 +60,17 @@ main > * {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
     border-radius: 24px;
     padding: .75rem 0 .9rem;
     animation: entrada 600ms ease both;
 }
 
 
+/* =========================
+  CARROSSEL DE DESTAQUES
+  ========================= */
 .carousel-container {
     position: relative;
     width: min(1200px, 100%);
@@ -81,6 +88,7 @@ main > * {
 .carousel-slides {
     display: flex;
     transition: transform 0.5s ease-in-out;
+  touch-action: pan-y;
     height: 100%;
     width: 100%;
 }
@@ -152,6 +160,9 @@ main > * {
 }
 
 
+/* =========================
+  CONTEÚDO DOS DESTAQUES
+  ========================= */
 .slide-conteudo {
     position: relative;
     z-index: 2;
@@ -180,20 +191,20 @@ main > * {
     font-weight: bold;
     letter-spacing: .12rem;
     margin: 0;
-    font-size: .72rem;
+  font-size: .78rem;
 }
 
 
 .slide-detalhes {
     color: #e50914;
     font-weight: bold;
-    font-size: .78rem;
+  font-size: .84rem;
 }
 
 
 .slide-sinopse {
     line-height: 1.5;
-    font-size: .9rem;
+  font-size: .95rem;
     max-width: 32rem;
     margin-top: .65rem;
 }
@@ -204,7 +215,10 @@ main > * {
     margin: auto;
   }
  
-  button.prev,
+    /* =========================
+      CONTROLES DO CARROSSEL
+      ========================= */
+    button.prev,
   button.next,
   .catalogo-prev,
   .catalogo-next {
@@ -236,41 +250,83 @@ main > * {
   button.next { right: 10px; }
 
 
-  #planos {
+    /* =========================
+      CATÁLOGO E PREFERÊNCIAS
+      ========================= */
+    #planos {
     width: min(1200px, 100%);
     padding: 1.2rem 0 0;
+  }
+
+  #planos:empty {
+    display: none;
   }
 
 
   .container-catalogo {
     width: min(1200px, 100%);
-    padding: 1.2rem 0 0;
+    padding: .5rem 0 0;
   }
 
 
   .container-catalogo h1 {
     color: white;
-    margin: 0 0 1rem;
+    margin: 0 0 .85rem;
   }
 
   .container-catalogo h2 {
     color: white;
-    margin: 0 0 1rem;
-    padding: 1%;
+    margin: 0;
   }
   
   .container-prefs {
     width: min(1200px, 100%);
-    padding: 1.2rem 0 0;
+    padding: .5rem 0 0;
+  }
+
+  .container-prefs:empty {
+    display: none;
   }
 
 
   .container-prefs h1 {
     color: white;
-    margin: 0 0 1rem;
+    margin: 0 0 .85rem;
   }
 
-  .catalogo-faixa {
+  .titulo-colecao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .85rem;
+  }
+
+  .titulo-colecao h2 {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .titulo-colecao > a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    flex: 0 0 auto;
+    color: var(--color-gray-light);
+    font-size: .9rem;
+    text-decoration: none;
+  }
+
+  .titulo-colecao > a:hover,
+  .titulo-colecao > a:focus-visible {
+    color: var(--color-white);
+  }
+
+    /* =========================
+      FAIXAS DE FILMES
+      ========================= */
+    .catalogo-faixa {
     position: relative;
     display: flex;
     align-items: center;
@@ -281,7 +337,9 @@ main > * {
   }
 
 
-  #container-em-alta {
+  #container-em-alta,
+  #container-prefs,
+  .faixa-filmes {
     display: flex;
     flex: 1;
     width: 100%;
@@ -295,26 +353,13 @@ main > * {
   }
 
 
-  #container-em-alta::-webkit-scrollbar {
+  #container-em-alta::-webkit-scrollbar,
+  #container-prefs::-webkit-scrollbar,
+  .faixa-filmes::-webkit-scrollbar {
     display: none;
   }
 
-  
-  #container-prefs {
-    display: flex;
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    padding: .5rem .75rem .5rem 0;
-    border-radius: 16px;
-  }
-
-
-  #container-prefs::-webkit-scrollbar {
+  .faixa-filmes::-webkit-scrollbar {
     display: none;
   }
 
@@ -329,6 +374,11 @@ main > * {
 
   .catalogo-prev { left: 10px; }
   .catalogo-next { right: 10px; }
+
+  .catalogo-prev[hidden],
+  .catalogo-next[hidden] {
+    display: none;
+  }
 
 
   button.prev:hover,
@@ -359,45 +409,225 @@ main > * {
   }
 
 
-  .filme-card {
-    display: block;
-    flex: 0 0 180px;
-    overflow: hidden;
-    background: #171717;
-    border-radius: 8px;
-    color: white;
-    text-decoration: none;
-  }
-
-  .filme-card:focus-visible {
-    outline: 2px solid var(--color-orange);
-    outline-offset: 2px;
-  }
-
-
-  .filme-card img {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    display: block;
-  }
-
-
-  .filme-info {
-    padding: .75rem;
-  }
-
-
-  .filme-info h2 {
-    font-size: 1rem;
-    margin: 0 0 .4rem;
-  }
-
-
-  .filme-info p,
   .mensagem-catalogo {
     color: #c8c8c8;
     margin: 0;
+  }
+
+    /* =========================
+      AJUSTES RESPONSIVOS
+      ========================= */
+    @media (min-width: 681px) {
+    .container-catalogo .titulo-obra {
+      font-size: .98rem;
+    }
+
+    .container-catalogo .detalhe-obra {
+      font-size: .8rem;
+    }
+
+    .container-catalogo .nota-card {
+      font-size: .86rem;
+    }
+
+    .container-catalogo .nota-escala {
+      font-size: .76rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    main {
+      align-items: flex-start;
+      padding: 1rem !important;
+    }
+
+    #container-principal {
+      gap: 1.35rem;
+    }
+
+    .carousel-container {
+      width: 100%;
+    }
+  }
+
+@media (max-width: 680px) {
+    #header form {
+      box-sizing: border-box;
+      padding-inline: .5rem;
+    }
+
+    main {
+      width: calc(100% - 1rem) !important;
+      margin: .5rem auto !important;
+      padding: .75rem !important;
+      border-radius: 16px;
+    }
+
+    #container-principal {
+      gap: 1.5rem;
+      padding: 0 0 .5rem;
+    }
+
+    .carousel-container {
+      height: auto !important;
+      min-height: 0 !important;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+    }
+
+    .slide {
+      height: 100% !important;
+      min-height: 0 !important;
+    }
+
+    .slide-imagem {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center 30%;
+      background: #090909;
+    }
+
+    .slide::before {
+      inset: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(0deg, rgb(0 0 0 / 94%) 0%, rgb(0 0 0 / 58%) 38%, transparent 76%);
+    }
+
+    .slide::after {
+      background: linear-gradient(180deg, rgb(0 0 0 / 14%), transparent 30%, transparent 54%, rgb(0 0 0 / 24%));
+    }
+
+    .slide-conteudo {
+      position: absolute;
+      inset: auto 0 0;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      height: auto;
+      justify-content: flex-end;
+      padding: 0 .8rem .75rem;
+      background: transparent;
+      text-align: left;
+    }
+
+    .slide-conteudo h1 {
+      max-width: 22ch;
+      margin: .2rem 0 0;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .slide-legenda {
+      font-size: .62rem;
+    }
+
+    button.prev,
+    button.next {
+      top: 12px;
+      transform: none;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      background: rgb(10 10 10 / 76%);
+      backdrop-filter: blur(8px);
+    }
+
+    button.prev { left: 12px; }
+    button.next { right: 12px; }
+
+    .container-catalogo,
+    .container-prefs {
+      padding-top: .2rem;
+    }
+
+    .container-catalogo h1 {
+      margin-bottom: .7rem;
+      font-size: 1.3rem;
+    }
+
+    .titulo-colecao {
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .7rem;
+    }
+
+    .titulo-colecao h2 {
+      font-size: 1.15rem;
+    }
+
+    .titulo-colecao > a {
+      gap: .35rem;
+      font-size: .75rem;
+    }
+
+    .catalogo-faixa {
+      overflow: visible;
+    }
+
+    #container-em-alta,
+    #container-prefs,
+    .faixa-filmes {
+      gap: .7rem;
+      padding: .35rem 0 .65rem;
+      scroll-padding-inline: 0;
+    }
+
+    #container-em-alta .media-card,
+    #container-prefs .media-card,
+    .faixa-filmes .media-card {
+      transform: scale(.9);
+      transform-origin: top left;
+      margin-right: -18px;
+      margin-bottom: -38px;
+    }
+
+    .catalogo-prev,
+    .catalogo-next {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      min-height: 34px;
+      top: 45%;
+    }
+
+    .catalogo-prev { left: 0; }
+    .catalogo-next { right: 0; }
+
+    .slide-detalhes,
+    .slide-sinopse {
+        display: none;
+    }
+}
+
+  @media (max-width: 380px) {
+    .titulo-colecao > a {
+      font-size: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #container-em-alta,
+      #container-prefs,
+      .faixa-filmes {
+        scroll-behavior: auto;
+      }
+
+      .carousel-slides {
+        transition: none;
+      }
+    }
+
+    .titulo-colecao > a i {
+      font-size: .9rem;
+    }
+
+    .slide-conteudo h1 {
+      font-size: 1.5rem;
+    }
   }
 
 

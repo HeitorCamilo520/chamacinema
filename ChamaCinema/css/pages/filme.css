@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DA PÁGINA
+    ========================= */
 #body {
     height: 100%;
 }
@@ -51,6 +54,9 @@ main {
     gap: 1rem;
 }
 
+/* =========================
+    DESTAQUE E RESUMO DO FILME
+    ========================= */
 .hero-filme {
     position: relative;
     isolation: isolate;
@@ -191,6 +197,9 @@ main {
     font-size: .72rem;
 }
 
+/* =========================
+    SINOPSE E AÇÕES
+    ========================= */
 .sinopse-filme {
     display: -webkit-box;
     margin: .75rem 0 .25rem;
@@ -253,8 +262,13 @@ main {
     color: var(--color-white);
 }
 
-.botao-acao.favorito-ativo {
+.botao-acao.botao-favorito-filme.ativo,
+.botao-acao.botao-favorito-filme.ativo:hover,
+.botao-acao.botao-favorito-filme.ativo:focus-visible {
     border-color: var(--color-pink);
+}
+
+.botao-acao.botao-favorito-filme.ativo i {
     color: var(--color-pink);
 }
 
@@ -281,6 +295,9 @@ main {
     object-fit: contain;
 }
 
+/* =========================
+    DIÁLOGO DE SINOPSE
+    ========================= */
 .dialog-sinopse {
     position: fixed;
     inset: 50% auto auto 50%;
@@ -347,6 +364,9 @@ main {
     line-height: 1.8;
 }
 
+/* =========================
+    DIÁLOGO DE AVALIAÇÃO
+    ========================= */
 .dialog-avaliacao {
     position: fixed;
     inset: 50% auto auto 50%;
@@ -561,6 +581,9 @@ main {
     filter: brightness(1.12);
 }
 
+/* =========================
+    FICHA TÉCNICA
+    ========================= */
 .ficha-filme {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -637,6 +660,9 @@ main {
     font-size: var(--text-xs);
 }
 
+/* =========================
+    ELENCO
+    ========================= */
 .elenco-trilho {
     position: relative;
     width: 100%;
@@ -756,6 +782,9 @@ main {
     font-size: .62rem;
 }
 
+/* =========================
+    AVALIAÇÕES
+    ========================= */
 .cabecalho-avaliacoes {
     margin-top: .75rem;
 }
@@ -775,6 +804,9 @@ main {
     text-align: center;
 }
 
+/* =========================
+    AJUSTES RESPONSIVOS
+    ========================= */
 @media (max-width: 1100px) {
     .hero-filme {
         grid-template-columns: minmax(150px, 190px) minmax(0, 1fr);

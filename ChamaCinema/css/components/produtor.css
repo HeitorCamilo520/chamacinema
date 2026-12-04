@@ -1,3 +1,6 @@
+/* =========================
+  FUNDO DO PRODUTOR
+  ========================= */
 body::before {
     content: "";
     position: fixed;
@@ -13,6 +16,9 @@ body::before {
     pointer-events: none;
 }
 
+  /* =========================
+    AÇÃO DE PRODUÇÃO
+    ========================= */
   #container-produtor {
     width: min(1200px, 100%);
     padding: 1.2rem 0 0;
@@ -65,13 +71,13 @@ body::before {
     font-size: 1.35rem;
   }
 
+  /* =========================
+    CARTÕES DE PRODUÇÃO
+    ========================= */
   .area-producoes .produtor-card {
     display: flex;
-    flex: 0 0 180px;
     width: 180px;
-    height: 270px;
-    min-height: 270px;
-    aspect-ratio: 2 / 3;
+    height: 380px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -107,28 +113,21 @@ body::before {
   }
 
   .lista-producoes {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
+    display: contents;
   }
 
   .producao-criada {
-    overflow: hidden;
-    border: 1px solid var(--color-gray-deep);
-    border-radius: 8px;
-    background: var(--color-black-panel);
-    color: var(--color-white);
+    width: 180px;
+    height: 380px;
   }
 
-  .producao-criada img,
   .producao-criada .poster-vazio {
     display: grid;
     width: 100%;
     aspect-ratio: 2 / 3;
     place-items: center;
-    object-fit: cover;
     background: var(--color-black-main);
+    color: var(--color-gray-smoke);
   }
 
   .producao-criada .poster-vazio i {
@@ -137,26 +136,30 @@ body::before {
   }
 
   .producao-criada-info {
-    display: grid;
-    gap: .35rem;
-    padding: .75rem;
+    align-content: start;
   }
 
-  .producao-criada-info h3,
+  /* =========================
+    GRADE DE PRODUÇÕES
+    ========================= */
+  .grade-producoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 180px);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .producao-criada-info h3 {
+    margin: 0;
+  }
+
   .producao-criada-info p {
     margin: 0;
   }
 
-  .producao-criada-info h3 {
-    font-size: .9rem;
-    overflow-wrap: anywhere;
-  }
-
-  .producao-criada-info p {
-    color: var(--color-gray-smoke);
-    font-size: .75rem;
-  }
-
+  /* =========================
+    MODAL DE PRODUÇÃO
+    ========================= */
   dialog.modal-producao {
     position: fixed;
     inset: 0;
@@ -308,6 +311,9 @@ body::before {
     background: var(--color-yellow);
   }
 
+  /* =========================
+    AJUSTES RESPONSIVOS
+    ========================= */
   @media (max-width: 600px) {
     dialog.modal-producao {
       padding: 1.1rem;

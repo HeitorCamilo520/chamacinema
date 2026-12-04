@@ -37,6 +37,9 @@ html.transicao-ativa[data-origem="esqueci_senha"] #esqueci_senha-main {
    LOGO + TEXTO SUPERIOR
    ========================= */
 
+/* =========================
+    MARCA E APRESENTAÇÃO
+    ========================= */
 #container-esqueci_senha {
     display: flex;
     flex-direction: column;
@@ -73,6 +76,9 @@ html.transicao-ativa[data-origem="esqueci_senha"] #esqueci_senha-main {
     text-align: center;
 }
 
+/* =========================
+    CARTÃO DE RECUPERAÇÃO
+    ========================= */
 #esqueci_senha {
     width: 100%;
     max-width: 500px;
@@ -144,6 +150,9 @@ html.transicao-ativa[data-origem="esqueci_senha"] #esqueci_senha-main {
    TÍTULOS
    ========================= */
 
+/* =========================
+    FORMULÁRIO E MENSAGENS
+    ========================= */
 #titulo-esqueci_senha {
     font-size: var(--text-lg);
     font-weight: 700;
@@ -247,6 +256,9 @@ html.transicao-ativa[data-origem="esqueci_senha"] #esqueci_senha-main {
    LEMBRAR SENHA
    ========================= */
 
+/* =========================
+    OPÇÕES DE ACESSO
+    ========================= */
 #lembrar-senha-container {
     width: 100%;
 
@@ -339,6 +351,9 @@ html.transicao-ativa[data-origem="esqueci_senha"] #esqueci_senha-main {
    BOTÃO ENTRAR
    ========================= */
 
+/* =========================
+    AÇÕES E LINKS
+    ========================= */
 #botao-esqueci_senha {
     width: 100%;
 

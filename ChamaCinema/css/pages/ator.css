@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DA PÁGINA
+    ========================= */
 body {
     position: relative;
     overflow-x: hidden;
@@ -35,6 +38,9 @@ main {
     animation: entrada 600ms ease both;
 }
 
+/* =========================
+    PERFIL DO ATOR
+    ========================= */
 #detalhes-ator {
     display: grid;
     gap: 1rem;
@@ -119,6 +125,9 @@ main {
     text-overflow: ellipsis;
 }
 
+/* =========================
+    BIOGRAFIA E FILMOGRAFIA
+    ========================= */
 .bio-ator h2,
 .cabecalho-filmografia h2 {
     margin: 0 0 .5rem;
@@ -168,6 +177,9 @@ main {
     text-align: center;
 }
 
+/* =========================
+    AJUSTES RESPONSIVOS
+    ========================= */
 @media (max-width: 900px) {
     .grade-filmografia {
         grid-template-columns: repeat(5, minmax(0, 1fr));

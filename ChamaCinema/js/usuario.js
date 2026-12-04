@@ -20,7 +20,7 @@ const mapGeneros = {
     37: "Faroeste"
 };
 
-// Obras avaliadas padrão (caso o usuário não possua lista dinâmica de avaliações ainda)
+
 const avaliacoesPadrao = [
     { id: 10138, tipo: 'filme', nota: 3.0 }, // 101 Dálmatas II
     { id: 10195, tipo: 'filme', nota: 4.5 }  // O Espetacular Homem-Aranha
@@ -189,6 +189,20 @@ async function renderizarSecaoFavoritos(idsFavoritos) {
 function criarCardObraHTML(filme, eFavorito) {
     return criarCartaoFilme(filme, { permitirFavoritar: true, favorito: eFavorito });
 }
+
+document.addEventListener('click', evento => {
+    const cartao = evento.target.closest('.card-obra[data-id]');
+    if (!cartao || evento.target.closest('[data-acao-favorito]')) return;
+    window.location.href = `filme.html?id=${encodeURIComponent(cartao.dataset.id)}`;
+});
+
+document.addEventListener('keydown', evento => {
+    if (evento.key !== 'Enter' || evento.target.closest('button, a, input, select, textarea')) return;
+    const cartao = evento.target.closest('.card-obra[data-id][role="link"]');
+    if (!cartao) return;
+    evento.preventDefault();
+    window.location.href = `filme.html?id=${encodeURIComponent(cartao.dataset.id)}`;
+});
 
 document.addEventListener('favorito:alterado', (evento) => {
     const { favorito, usuario, titulo } = evento.detail;

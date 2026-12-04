@@ -2,6 +2,9 @@
    ÁREA PRINCIPAL DO LOGIN
    ========================= */
 
+/* =========================
+    TRANSIÇÃO DE ENTRADA
+    ========================= */
 #login-main2 {
     width: 100%;
 
@@ -39,6 +42,9 @@ html.transicao-ativa[data-origem="login"] #login-main2 {
    LOGO + TEXTO SUPERIOR
    ========================= */
 
+/* =========================
+    MARCA E APRESENTAÇÃO
+    ========================= */
 #container-login {
     display: flex;
     flex-direction: column;
@@ -80,6 +86,9 @@ html.transicao-ativa[data-origem="login"] #login-main2 {
    CARD DE LOGIN
    ========================= */
 
+/* =========================
+    CARTÃO DE LOGIN
+    ========================= */
 #login {
     width: 100%;
     max-width: 500px;
@@ -150,6 +159,9 @@ html.transicao-ativa[data-origem="login"] #login-main2 {
    TÍTULOS
    ========================= */
 
+/* =========================
+    FORMULÁRIO E CAMPOS
+    ========================= */
 #titulo-login {
     font-size: var(--text-lg);
     font-weight: 700;
@@ -232,6 +244,9 @@ html.transicao-ativa[data-origem="login"] #login-main2 {
    LEMBRAR SENHA
    ========================= */
 
+/* =========================
+    OPÇÕES DE ACESSO
+    ========================= */
 #lembrar-senha-container {
     width: 100%;
 
@@ -318,6 +333,9 @@ html.transicao-ativa[data-origem="login"] #login-main2 {
    BOTÃO ENTRAR
    ========================= */
 
+/* =========================
+    AÇÕES E LINKS
+    ========================= */
 #botao-login {
     width: 100%;
 

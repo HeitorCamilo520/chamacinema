@@ -13,6 +13,7 @@ async function imagemFilme(pagina = 1) {
     const idgen = document.querySelector('#opcoes').value;
     const ano = document.querySelector('#ano').value;
     const nota = document.querySelector('#nota').value;
+    const ordenacao = document.querySelector('#ordenacao-catalogo').value;
 
     try {
         carregando = true;
@@ -30,6 +31,8 @@ async function imagemFilme(pagina = 1) {
         if (nota) {
             url += `&vote_average.gte=${Number(nota) * 2}`;
         }
+
+        url += `&sort_by=${encodeURIComponent(ordenacao)}`;
 
         const resposta = await fetch(url, { signal: controleRequisicao.signal });
 
@@ -53,6 +56,10 @@ async function imagemFilme(pagina = 1) {
                 <nav class="paginacao-catalogo" aria-label="Paginação do catálogo">
                     <button type="button" data-pagina="${paginaAtual - 1}" ${anteriorDesabilitado}>Anterior</button>
                     <span>Página ${paginaAtual} de ${totalPaginas}</span>
+                    <form class="form-ir-pagina" aria-label="Ir para uma página do catálogo">
+                        <input id="pagina-catalogo" name="pagina" type="number" min="1" max="${totalPaginas}" value="${paginaAtual}" aria-label="Número da página" required>
+                        <button type="submit">Ir</button>
+                    </form>
                     <button type="button" data-pagina="${paginaAtual + 1}" ${proximaDesabilitada}>Próxima</button>
                 </nav>
             ` : ''}
@@ -78,7 +85,17 @@ containerfilmes.addEventListener('click', (evento) => {
     void imagemFilme(Number(botao.dataset.pagina));
 });
 
-document.querySelectorAll('#opcoes, #ano, #nota').forEach((filtro) => {
+containerfilmes.addEventListener('submit', evento => {
+    const formulario = evento.target.closest('.form-ir-pagina');
+    if (!formulario || carregando) return;
+    evento.preventDefault();
+
+    const entrada = formulario.elements.pagina;
+    const destino = Math.max(1, Math.min(totalPaginas, Number(entrada.value)));
+    if (Number.isInteger(destino)) void imagemFilme(destino);
+});
+
+document.querySelectorAll('#opcoes, #ano, #nota, #ordenacao-catalogo').forEach((filtro) => {
     filtro.addEventListener('change', () => {
         void imagemFilme(1);
     });
@@ -88,9 +105,17 @@ function VoltarPadrão() {
     document.querySelector('#opcoes').selectedIndex = 0;
     document.querySelector('#ano').selectedIndex = 0;
     document.querySelector('#nota').selectedIndex = 0;
+    document.querySelector('#ordenacao-catalogo').selectedIndex = 0;
     void imagemFilme(1);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const generoInicial = new URLSearchParams(window.location.search).get('genero');
+    const seletorGenero = document.querySelector('#opcoes');
+    const generoDisponivel = Array.from(seletorGenero?.options || [])
+        .some(opcao => opcao.value === generoInicial);
+    if (generoInicial && generoDisponivel) {
+        seletorGenero.value = generoInicial;
+    }
     void imagemFilme();
 }, { once: true });

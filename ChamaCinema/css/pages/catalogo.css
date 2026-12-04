@@ -1,3 +1,6 @@
+/* =========================
+  ESTRUTURA DA PÁGINA
+  ========================= */
 #body {
     height: 100%;
 }
@@ -46,9 +49,12 @@ main {
     animation: entrada 600ms ease both;
 }
 
+/* =========================
+  FILTROS DO CATÁLOGO
+  ========================= */
 #filtros {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
   gap: 1rem;
   padding: 1.25rem 1.5rem;
@@ -158,6 +164,9 @@ main {
   transform: scale(.98);
 }
 
+/* =========================
+  GRADE DE FILMES
+  ========================= */
 #container-filmes {
     width: 100%;
   margin-top: 1.25rem;
@@ -165,8 +174,13 @@ main {
 
 .grade-catalogo {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 1.25rem;
+}
+
+.grade-catalogo .media-card {
+  width: 100%;
+  height: auto;
 }
 
 .filme-card {
@@ -211,10 +225,14 @@ main {
     margin: 0;
   }
 
-  .paginacao-catalogo {
+    /* =========================
+      PAGINAÇÃO
+      ========================= */
+    .paginacao-catalogo {
     display: flex;
     align-items: center;
     justify-content: center;
+      flex-wrap: wrap;
     gap: 1rem;
     margin-top: 2rem;
     color: #c8c8c8;
@@ -238,9 +256,40 @@ main {
     opacity: .45;
   }
 
-  @media (max-width: 1000px) {
+  .form-ir-pagina {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  .form-ir-pagina input {
+    width: 4.25rem;
+    min-height: 38px;
+    padding: .4rem;
+    border: 1px solid var(--color-gray-deep);
+    border-radius: 6px;
+    color: var(--color-white);
+    background: var(--color-black-panel-strong);
+    text-align: center;
+    color-scheme: dark;
+  }
+
+  .form-ir-pagina button {
+    min-height: 38px;
+    padding: .4rem .65rem;
+    border: 1px solid var(--color-gray-deep);
+    border-radius: 6px;
+    color: var(--color-white);
+    background: #242424;
+    cursor: pointer;
+  }
+
+    /* =========================
+      AJUSTES RESPONSIVOS
+      ========================= */
+    @media (max-width: 1000px) {
     .grade-catalogo {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     }
   }
 
@@ -256,7 +305,7 @@ main {
     }
 
     .grade-catalogo {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, 180px);
     }
   }
 
@@ -271,6 +320,6 @@ main {
     }
 
     .grade-catalogo {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, 180px);
     }
   }

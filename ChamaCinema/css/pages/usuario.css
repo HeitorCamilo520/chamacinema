@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DA PÁGINA
+    ========================= */
 body {
     position: relative;
     background-color: var(--color-black-deepest);
@@ -29,6 +32,9 @@ img {
     height: auto;
 }
 
+/* =========================
+    PERFIL E PREFERÊNCIAS
+    ========================= */
 .perfil-container {
     display: flex;
     flex-direction: column;
@@ -230,6 +236,9 @@ img {
     margin: 0 0 .85rem;
 }
 
+/* =========================
+    RESUMO DE AVALIAÇÕES
+    ========================= */
 .painel-avaliacoes {
     display: grid;
     grid-template-columns: 180px minmax(0, 1fr);
@@ -330,11 +339,67 @@ img {
     width: 35px;
 }
 
+/* =========================
+    GRADE DE FILMES
+    ========================= */
 .grid-obras {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-    gap: 1rem;
-    min-height: 50px;
+    grid-template-columns: repeat(auto-fill, 180px);
+    gap: 1.25rem;
+}
+
+.grid-obras .media-card {
+    width: 180px;
+    height: 380px;
+}
+
+.grid-obras .card-obra {
+    cursor: pointer;
+}
+
+.grid-obras .poster-container {
+    aspect-ratio: 2 / 3;
+}
+
+.grid-obras .info-obra {
+    height: 108px;
+    min-height: 108px;
+}
+
+@media (max-width: 1000px) {
+    .grid-obras {
+        grid-template-columns: repeat(auto-fill, 180px);
+    }
+}
+
+@media (max-width: 760px) {
+    .grid-obras {
+        grid-template-columns: repeat(auto-fill, 180px);
+        gap: .75rem;
+    }
+
+    .grid-obras .info-obra {
+        height: 108px;
+        min-height: 108px;
+        padding: .55rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .grid-obras {
+        grid-template-columns: repeat(auto-fill, 180px);
+        gap: .65rem;
+    }
+
+    .grid-obras .media-card .titulo-obra {
+        font-size: .82rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .grid-obras {
+        grid-template-columns: repeat(auto-fill, 180px);
+    }
 }
 
 .mensagem-vazio {
@@ -448,6 +513,9 @@ img {
     opacity: .6;
 }
 
+/* =========================
+    SEÇÃO DE FAVORITOS
+    ========================= */
 .cabecalho-favoritos {
     display: flex;
     justify-content: space-between;
@@ -478,6 +546,9 @@ img {
 }
 
 /* MODAL DE EDIÇÃO */
+/* =========================
+    EDIÇÃO DO PERFIL
+    ========================= */
 dialog.modal-perfil {
     position: fixed;
     top: 50%;
@@ -624,6 +695,9 @@ dialog.modal-perfil::backdrop {
     background: var(--color-black-main);
 }
 
+/* =========================
+    NOTIFICAÇÕES
+    ========================= */
 .toast-notificacao {
     position: fixed;
     right: 1.5rem;

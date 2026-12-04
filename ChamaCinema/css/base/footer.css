@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DO RODAPÉ
+    ========================= */
 #footer-container {
     position: relative;
     z-index: 2;
@@ -17,6 +20,9 @@
     opacity: 1;
 }
 
+/* =========================
+    TEXTO E SUPORTE
+    ========================= */
 #footer-texto {
     display: flex;
     align-items: center;
@@ -41,6 +47,9 @@
     font-size: var(--text-sm);
 }
 
+/* =========================
+    ÁREA DO RODAPÉ
+    ========================= */
 footer {
     flex-shrink: 0;
 }

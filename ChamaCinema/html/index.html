@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chama Cinema</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../css/main.css?v=20261114-3">
-    <link rel="stylesheet" href="../css/pages/index.css">
+    <link rel="stylesheet" href="../css/main.css?v=20261203-8">
+    <link rel="stylesheet" href="../css/pages/index.css?v=20261203-4">
     <link id="estampa" rel="stylesheet" href="../css/components/fundo_base.css">
     <link rel="shortcut icon" href="../Imagens/favicon.ico" type="image/x-icon">
 </head>
@@ -49,28 +49,66 @@
 
     <main>
         <div id="container-principal">
-            <div class="carousel-container">
-                            <div class="carousel-slides" id="carousel-slides">
-                                    <p class="mensagem-carousel">Carregando destaques...</p>
+            <section class="carousel-container" aria-label="Destaques de filmes">
+                <div class="carousel-slides" id="carousel-slides">
+                    <p class="mensagem-carousel">Carregando destaques...</p>
                 </div>
-                            <button class="prev" type="button" aria-label="Filme anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                            <button class="next" type="button" aria-label="Próximo filme"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-              </div>
+                <button class="prev" type="button" aria-label="Filme anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button class="next" type="button" aria-label="Próximo filme"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </section>
             <div id="planos"></div>
 
-            <div class="container-catalogo">
-                <h1>Filmes em alta</h1>
+            <section class="container-catalogo home-collection">
+                <div class="titulo-colecao">
+                    <h2>Filmes em alta</h2>
+                    <a href="catalogo.html">Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
                 <div class="catalogo-faixa">
-                    <button class="catalogo-prev" type="button" aria-label="Filmes anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-                    <div id="container-em-alta">
+                    <button class="catalogo-prev" type="button" data-scroll-target="container-em-alta" data-scroll-direction="-1" aria-label="Filmes anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div id="container-em-alta" class="faixa-filmes" aria-label="Filmes populares">
                         <p class="mensagem-catalogo">Carregando filmes...</p>
                     </div>
-                    <button class="catalogo-next" type="button" aria-label="Próximos filmes"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    <button class="catalogo-next" type="button" data-scroll-target="container-em-alta" data-scroll-direction="1" aria-label="Próximos filmes"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                 </div>
-            </div>
-            
-            <div class="container-catalogo" id="prefs">
-            </div>
+            </section>
+
+            <section class="container-catalogo home-collection">
+                <div class="titulo-colecao">
+                    <h2>Animação para todas as idades</h2>
+                    <a href="catalogo.html?genero=16">Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="catalogo-faixa">
+                    <button class="catalogo-prev" type="button" data-scroll-target="container-animacao" data-scroll-direction="-1" aria-label="Animações anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div id="container-animacao" class="faixa-filmes" aria-label="Filmes de animação"><p class="mensagem-catalogo">Carregando animações...</p></div>
+                    <button class="catalogo-next" type="button" data-scroll-target="container-animacao" data-scroll-direction="1" aria-label="Mais animações"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </section>
+
+            <section class="container-catalogo home-collection">
+                <div class="titulo-colecao">
+                    <h2>Ação para maratonar</h2>
+                    <a href="catalogo.html?genero=28">Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="catalogo-faixa">
+                    <button class="catalogo-prev" type="button" data-scroll-target="container-acao" data-scroll-direction="-1" aria-label="Filmes de ação anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div id="container-acao" class="faixa-filmes" aria-label="Filmes de ação"><p class="mensagem-catalogo">Carregando filmes de ação...</p></div>
+                    <button class="catalogo-next" type="button" data-scroll-target="container-acao" data-scroll-direction="1" aria-label="Mais filmes de ação"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </section>
+
+            <section class="container-catalogo home-collection">
+                <div class="titulo-colecao">
+                    <h2>Comédias para relaxar</h2>
+                    <a href="catalogo.html?genero=35">Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="catalogo-faixa">
+                    <button class="catalogo-prev" type="button" data-scroll-target="container-comedia" data-scroll-direction="-1" aria-label="Comédias anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <div id="container-comedia" class="faixa-filmes" aria-label="Filmes de comédia"><p class="mensagem-catalogo">Carregando comédias...</p></div>
+                    <button class="catalogo-next" type="button" data-scroll-target="container-comedia" data-scroll-direction="1" aria-label="Mais comédias"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+            </section>
+
+            <section class="container-catalogo" id="prefs" aria-live="polite"></section>
         </div>
     </main>
 
@@ -86,8 +124,8 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="../js/manipulaLS.js"></script>
     <script src="../js/config.js"></script>
-    <script src="../js/header.js?v=20261114-5"></script>
-    <script src="../js/index.js?v=20261116-5"></script>
+    <script src="../js/header.js?v=20261203-1"></script>
+    <script src="../js/index.js?v=20261203-6"></script>
     <script src="../js/produtor.js?v=20261114-2"></script>
 </body>
 </html>

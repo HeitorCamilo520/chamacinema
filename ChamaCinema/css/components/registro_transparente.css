@@ -1,3 +1,6 @@
+/* =========================
+    TRANSIÇÃO DE ENTRADA
+    ========================= */
 #registro-main2 {
     width: 100%;
 
@@ -34,6 +37,9 @@ html.transicao-ativa[data-origem="registro"] #registro-main {
    LOGO + TEXTO SUPERIOR
    ========================= */
 
+/* =========================
+    MARCA E APRESENTAÇÃO
+    ========================= */
 #container-registro {
     display: flex;
     flex-direction: column;
@@ -75,6 +81,9 @@ html.transicao-ativa[data-origem="registro"] #registro-main {
    CARD DE registro
    ========================= */
 
+/* =========================
+    CARTÃO DE CADASTRO
+    ========================= */
 #registro {
     width: 100%;
     max-width: 500px;
@@ -146,6 +155,9 @@ html.transicao-ativa[data-origem="registro"] #registro-main {
    TÍTULOS
    ========================= */
 
+/* =========================
+    FORMULÁRIO E CAMPOS
+    ========================= */
 #titulo-registro {
     font-size: var(--text-lg);
     font-weight: 700;
@@ -229,6 +241,9 @@ html.transicao-ativa[data-origem="registro"] #registro-main {
    LEMBRAR SENHA
    ========================= */
 
+/* =========================
+    OPÇÕES DE ACESSO
+    ========================= */
 #lembrar-senha-container {
     width: 100%;
 
@@ -314,6 +329,9 @@ html.transicao-ativa[data-origem="registro"] #registro-main {
    BOTÃO ENTRAR
    ========================= */
 
+/* =========================
+    AÇÕES E LINKS
+    ========================= */
 #botao-registro {
     width: 100%;
 

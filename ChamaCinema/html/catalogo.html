@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="../css/main.css?v=20261114-3">
-    <link rel="stylesheet" href="../css/pages/catalogo.css">
+    <link rel="stylesheet" href="../css/main.css?v=20261203-8">
+    <link rel="stylesheet" href="../css/pages/catalogo.css?v=20261203-3">
     <link id="estampa" rel="stylesheet" href="../css/components/fundo_base.css">
     <link rel="shortcut icon" href="../Imagens/favicon.ico" type="image/x-icon">
     <title>Catalogo</title>
@@ -171,6 +171,16 @@
                     </select>
                 </div>
 
+                <div class="controle-filtro">
+                    <label for="ordenacao-catalogo">Ordenar por</label>
+                    <select id="ordenacao-catalogo">
+                        <option value="popularity.desc">Mais populares</option>
+                        <option value="primary_release_date.desc">Lançamento mais recente</option>
+                        <option value="vote_average.desc">Melhor avaliados</option>
+                        <option value="original_title.asc">Título (A-Z)</option>
+                    </select>
+                </div>
+
                 <button class="botao-limpar-filtros" type="button" onclick="VoltarPadrão()">
                     <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                     Limpar filtros
@@ -195,7 +205,7 @@
     <script src="../js/manipulaLS.js"></script>
     <script src="../js/config.js"></script>
     <script src="../js/header.js?v=20261114-5"></script>
-    <script src="../js/catalogo.js"></script>
+    <script src="../js/catalogo.js?v=20261203-3"></script>
 
 </body>
 </html>

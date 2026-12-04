@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DA PÁGINA
+    ========================= */
 #body {
     height: 100%;
 }
@@ -42,6 +45,9 @@ main#pagina-resultados {
     margin: 0 auto;
 }
 
+/* =========================
+    TIPO E ORDENAÇÃO DOS RESULTADOS
+    ========================= */
 .seletor-tipo-resultados {
     display: flex;
     justify-content: center;
@@ -53,6 +59,61 @@ main#pagina-resultados {
     border: 1px solid var(--color-gray-deep);
     border-radius: var(--radius-full);
     background: var(--color-black-panel);
+}
+
+.cabecalho-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cabecalho-resultados[hidden] {
+    display: none;
+}
+
+#titulo-resultados {
+    min-width: 0;
+}
+
+#titulo-resultados h1 {
+    margin: 0;
+    color: var(--color-white);
+    font-size: 1.5rem;
+}
+
+.controle-ordenacao-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: .65rem;
+}
+
+.controle-ordenacao-resultados label {
+    color: var(--color-gray-light);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.controle-ordenacao-resultados select {
+    width: min(240px, 100%);
+    min-height: 42px;
+    padding: .55rem 2rem .55rem .75rem;
+    border: 1px solid var(--color-gray-deep);
+    border-radius: 8px;
+    color: var(--color-white);
+    background: var(--color-black-panel-strong);
+    color-scheme: dark;
+    font: inherit;
+    font-size: .85rem;
+}
+
+.controle-ordenacao-resultados select:focus-visible {
+    border-color: var(--color-gray-smoke);
+    outline: 2px solid var(--color-red);
+    outline-offset: 2px;
 }
 
 .seletor-tipo-resultados legend {
@@ -94,15 +155,12 @@ main#pagina-resultados {
     outline-offset: 2px;
 }
 
-#conteudo-resultados h1 {
-    margin: 0 0 1.5rem;
-    color: var(--color-white);
-    font-size: 1.5rem;
-}
-
+/* =========================
+    GRADE DE RESULTADOS
+    ========================= */
 .grade-resultados {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, 180px);
     gap: 1.25rem;
 }
 
@@ -146,7 +204,10 @@ main#pagina-resultados {
 }
 
 .resultado-ator {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    width: 180px;
+    height: 380px;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--color-gray-deep);
@@ -171,14 +232,21 @@ main#pagina-resultados {
     display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
+    flex: 0 0 auto;
     object-fit: cover;
     background: var(--color-black-main);
 }
 
+/* =========================
+    CARTÕES DE ATORES
+    ========================= */
 .resultado-ator-info {
     display: grid;
     gap: .35rem;
-    min-height: 112px;
+    height: 108px;
+    min-height: 108px;
+    flex: 1 0 108px;
+    overflow: hidden;
     padding: .75rem;
 }
 
@@ -203,10 +271,14 @@ main#pagina-resultados {
     -webkit-line-clamp: 2;
 }
 
+/* =========================
+    PAGINAÇÃO
+    ========================= */
 .paginacao-resultados {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: 2rem;
     color: #c8c8c8;
@@ -230,9 +302,35 @@ main#pagina-resultados {
     opacity: .45;
 }
 
+.paginacao-resultados .form-ir-pagina {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.paginacao-resultados .form-ir-pagina input {
+    width: 4.25rem;
+    min-height: 36px;
+    padding: .4rem;
+    border: 1px solid var(--color-gray-deep);
+    border-radius: 6px;
+    color: var(--color-white);
+    background: var(--color-black-panel-strong);
+    text-align: center;
+    color-scheme: dark;
+}
+
+.paginacao-resultados .form-ir-pagina button {
+    min-height: 36px;
+    padding: .4rem .65rem;
+}
+
+/* =========================
+    AJUSTES RESPONSIVOS
+    ========================= */
 @media (max-width: 1000px) {
     .grade-resultados {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, 180px);
     }
 }
 
@@ -244,14 +342,29 @@ main#pagina-resultados {
     }
 
     .grade-resultados {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, 180px);
         gap: .85rem;
+    }
+
+    .cabecalho-resultados {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .75rem;
+    }
+
+    .controle-ordenacao-resultados {
+        justify-content: space-between;
+    }
+
+    .controle-ordenacao-resultados select {
+        flex: 1;
+        width: auto;
     }
 }
 
 @media (max-width: 520px) {
     .grade-resultados {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, 180px);
         gap: .65rem;
     }
 

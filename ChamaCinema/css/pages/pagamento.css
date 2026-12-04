@@ -1,3 +1,6 @@
+/* =========================
+    ESTRUTURA DA PÁGINA
+    ========================= */
 body {
     position: relative;
     overflow-x: hidden;
@@ -34,6 +37,9 @@ main {
     box-shadow: 0 22px 50px #000000;
 }
 
+/* =========================
+    INTRODUÇÃO DO PAGAMENTO
+    ========================= */
 #container-principal {
     display: flex;
     width: min(1200px, 100%);
@@ -84,6 +90,9 @@ main {
     font-weight: 600;
 }
 
+/* =========================
+    MÉTODOS DE PAGAMENTO
+    ========================= */
 #opcoes-container {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -191,6 +200,9 @@ main {
     line-height: 1.3;
 }
 
+/* =========================
+    FORMULÁRIO DE PAGAMENTO
+    ========================= */
 .form-pagamento {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -321,6 +333,9 @@ main {
     margin-top: -6px;
 }
 
+/* =========================
+    PAGAMENTO POR PIX
+    ========================= */
 .conteudo-pix {
     padding-top: 4px;
 }
@@ -394,6 +409,9 @@ main {
     animation: troca-metodo 360ms ease both;
 }
 
+/* =========================
+    ANIMAÇÕES E ACESSIBILIDADE
+    ========================= */
 @keyframes troca-metodo {
     from {
         opacity: 0;

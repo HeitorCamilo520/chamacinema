@@ -1,3 +1,6 @@
+/* =========================
+    ESTAMPA DE FUNDO
+    ========================= */
 body::before {
     content: "";
     position: fixed;
@@ -11,4 +14,79 @@ body::before {
     transform: perspective(1400px) rotateZ(-12deg) scale(1.2);
     transform-origin: center center;
     pointer-events: none;
+}
+
+/* =========================
+    FUNDO DE AUTENTICAÇÃO
+    ========================= */
+body.fundo-autenticacao::before {
+    position: fixed;
+    inset: -18%;
+    z-index: -2;
+    background-image: url(../../Imagens/Fundo_animado.png);
+    background-size: auto 100vh;
+    background-position: center 0;
+    background-repeat: repeat-y;
+    transform: perspective(900px) rotateX(10deg) rotateZ(-10deg) scale(2);
+    opacity: 1;
+    animation: fundo-descendo 24s linear infinite;
+    animation-delay: var(--fundo-delay, 0ms);
+}
+
+/* =========================
+    SOBREPOSIÇÃO DO FUNDO
+    ========================= */
+body.fundo-autenticacao::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            rgba(10, 10, 10, 0.72),
+            rgba(16, 16, 16, 0.68),
+            rgba(10, 10, 10, 0.72)
+        ),
+        linear-gradient(
+            90deg,
+            rgba(24, 24, 24, 0.7),
+            rgba(30, 30, 30, 0.65),
+            rgba(24, 24, 24, 0.7)
+        );
+    pointer-events: none;
+}
+
+body.fundo-autenticacao {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--color-black-deepest);
+}
+
+body.fundo-autenticacao main {
+    background-color: transparent !important;
+    border-radius: 0 !important;
+}
+
+body.fundo-autenticacao main::before,
+body.fundo-autenticacao main::after {
+    display: none;
+}
+
+/* =========================
+    ANIMAÇÃO DO FUNDO
+    ========================= */
+@keyframes fundo-descendo {
+    from {
+        background-position: center 0;
+    }
+
+    to {
+        background-position: center 100vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fundo-autenticacao::before {
+        animation: none;
+    }
 }

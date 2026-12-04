@@ -1,9 +1,13 @@
 const conteudoResultados = document.querySelector('#conteudo-resultados');
+const cabecalhoResultados = document.querySelector('.cabecalho-resultados');
+const tituloResultados = document.querySelector('#titulo-resultados');
 const seletorTipoResultados = document.querySelector('.seletor-tipo-resultados');
+const seletorOrdenacaoResultados = document.querySelector('#ordenacao-resultados');
 const botoesTipoResultados = Array.from(document.querySelectorAll('[data-tipo]'));
 const parametrosBusca = new URLSearchParams(window.location.search);
 const termo = parametrosBusca.get('busca')?.trim() || '';
 const tipoInicial = parametrosBusca.get('tipo') === 'atores' ? 'atores' : 'filmes';
+const ordenacaoInicial = parametrosBusca.get('ordenar') || 'popularity';
 const itensPorPagina = 20;
 let tipoAtual = tipoInicial;
 let paginaAtual = 1;
@@ -23,7 +27,48 @@ function atualizarSeletorTipo() {
 function atualizarUrlTipo() {
   const parametros = new URLSearchParams(window.location.search);
   parametros.set('tipo', tipoAtual);
+  parametros.set('ordenar', seletorOrdenacaoResultados.value);
   window.history.replaceState(null, '', `${window.location.pathname}?${parametros.toString()}`);
+}
+
+function atualizarOpcoesOrdenacao() {
+  const opcoes = tipoAtual === 'atores'
+    ? [
+        { valor: 'popularity', rotulo: 'Mais populares' },
+        { valor: 'name', rotulo: 'Nome (A-Z)' }
+      ]
+    : [
+        { valor: 'popularity', rotulo: 'Mais populares' },
+        { valor: 'release_date', rotulo: 'Lançamento mais recente' },
+        { valor: 'vote_average', rotulo: 'Melhor avaliados' },
+        { valor: 'title', rotulo: 'Título (A-Z)' }
+      ];
+  const valorAtual = seletorOrdenacaoResultados.value || ordenacaoInicial;
+
+  seletorOrdenacaoResultados.innerHTML = opcoes.map(opcao =>
+    `<option value="${opcao.valor}">${opcao.rotulo}</option>`
+  ).join('');
+  seletorOrdenacaoResultados.value = opcoes.some(opcao => opcao.valor === valorAtual)
+    ? valorAtual
+    : 'popularity';
+}
+
+function ordenarResultados(resultados) {
+  const ordem = seletorOrdenacaoResultados.value;
+  return [...resultados].sort((itemA, itemB) => {
+    if (ordem === 'name' || ordem === 'title') {
+      return (itemA.name || itemA.title || '').localeCompare(itemB.name || itemB.title || '', 'pt-BR', { sensitivity: 'base' });
+    }
+    if (ordem === 'release_date') {
+      return (itemB.release_date || '').localeCompare(itemA.release_date || '')
+        || Number(itemB.popularity || 0) - Number(itemA.popularity || 0);
+    }
+    if (ordem === 'vote_average') {
+      return Number(itemB.vote_average || 0) - Number(itemA.vote_average || 0)
+        || Number(itemB.popularity || 0) - Number(itemA.popularity || 0);
+    }
+    return Number(itemB.popularity || 0) - Number(itemA.popularity || 0);
+  });
 }
 
 function traduzirDepartamentoPessoa(departamento) {
@@ -62,10 +107,14 @@ function criarCartaoAtor(ator) {
 
 async function carregarResultados(pagina = 1) {
   if (!termo) {
+    cabecalhoResultados.hidden = true;
     conteudoResultados.innerHTML = '<p class="mensagem-resultados">Digite o nome de um filme ou ator para pesquisar.</p>';
     return;
   }
 
+  const rotuloTipo = tipoAtual === 'atores' ? 'atores' : 'filmes';
+  tituloResultados.innerHTML = `<h1>Resultados de ${rotuloTipo} para “${escaparTextoCartao(termo)}”</h1>`;
+  cabecalhoResultados.hidden = false;
   carregando = true;
   conteudoResultados.innerHTML = '<p class="mensagem-resultados">Carregando resultados...</p>';
 
@@ -77,22 +126,17 @@ async function carregarResultados(pagina = 1) {
     const dados = await resposta.json();
     paginaAtual = dados.page;
     totalPaginas = Math.min(dados.total_pages, 500);
-    const resultados = tipoAtual === 'atores'
+    const itens = tipoAtual === 'atores'
       ? dados.results.filter(pessoa => pessoa.known_for_department === 'Acting')
-        .sort((pessoaA, pessoaB) => pessoaB.popularity - pessoaA.popularity)
-        .slice(0, itensPorPagina)
-      : dados.results
-        .sort((filmeA, filmeB) => filmeB.popularity - filmeA.popularity)
-        .slice(0, itensPorPagina);
+      : dados.results;
+    const resultados = ordenarResultados(itens).slice(0, itensPorPagina);
     const cartoes = tipoAtual === 'atores'
       ? resultados.map(criarCartaoAtor).join('')
       : resultados.map(filme => criarCartaoFilme(filme)).join('');
-    const rotuloTipo = tipoAtual === 'atores' ? 'atores' : 'filmes';
     const botaoAnteriorDesabilitado = paginaAtual === 1 ? 'disabled' : '';
     const botaoProximoDesabilitado = paginaAtual >= totalPaginas ? 'disabled' : '';
 
     conteudoResultados.innerHTML = `
-      <h1>Resultados de ${rotuloTipo} para “${escaparTextoCartao(termo)}”</h1>
       <div class="grade-resultados">
         ${cartoes || `<p class="mensagem-resultados">Nenhum ${tipoAtual === 'atores' ? 'ator' : 'filme'} encontrado.</p>`}
       </div>
@@ -100,6 +144,10 @@ async function carregarResultados(pagina = 1) {
         <nav class="paginacao-resultados" aria-label="Paginação dos resultados">
           <button type="button" data-pagina="${paginaAtual - 1}" ${botaoAnteriorDesabilitado}>Anterior</button>
           <span>Página ${paginaAtual} de ${totalPaginas}</span>
+          <form class="form-ir-pagina" aria-label="Ir para uma página dos resultados">
+            <input id="numero-pagina-resultados" name="pagina" type="number" min="1" max="${totalPaginas}" value="${paginaAtual}" aria-label="Número da página" required>
+            <button type="submit">Ir</button>
+          </form>
           <button type="button" data-pagina="${paginaAtual + 1}" ${botaoProximoDesabilitado}>Próxima</button>
         </nav>
       ` : ''}
@@ -118,6 +166,13 @@ seletorTipoResultados.addEventListener('click', evento => {
   tipoAtual = botao.dataset.tipo;
   paginaAtual = 1;
   atualizarSeletorTipo();
+  atualizarOpcoesOrdenacao();
+  atualizarUrlTipo();
+  void carregarResultados(1);
+});
+
+seletorOrdenacaoResultados.addEventListener('change', () => {
+  paginaAtual = 1;
   atualizarUrlTipo();
   void carregarResultados(1);
 });
@@ -129,7 +184,19 @@ conteudoResultados.addEventListener('click', (evento) => {
   void carregarResultados(Number(botao.dataset.pagina));
 });
 
+conteudoResultados.addEventListener('submit', evento => {
+  const formulario = evento.target.closest('.form-ir-pagina');
+  if (!formulario || carregando) return;
+  evento.preventDefault();
+
+  const entrada = formulario.elements.pagina;
+  const destino = Math.max(1, Math.min(totalPaginas, Number(entrada.value)));
+  if (Number.isInteger(destino)) void carregarResultados(destino);
+});
+
 atualizarSeletorTipo();
+seletorOrdenacaoResultados.value = ordenacaoInicial;
+atualizarOpcoesOrdenacao();
 document.addEventListener('DOMContentLoaded', () => {
   void carregarResultados(1);
 }, { once: true });
