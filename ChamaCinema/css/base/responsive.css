@@ -100,6 +100,8 @@ textarea {
         grid-column: 2;
         min-width: 0;
         position: static;
+        box-sizing: border-box;
+        padding-inline: .5rem;
     }
 
     .opcoes_header {
