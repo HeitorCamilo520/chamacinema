@@ -567,8 +567,7 @@ textarea {
 
 @media (max-width: 520px) {
     #opcoes-container,
-    .form-pagamento,
-    .genres-grid {
+    .form-pagamento {
         grid-template-columns: minmax(0, 1fr) !important;
     }
 
